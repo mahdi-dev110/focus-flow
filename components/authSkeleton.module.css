@@ -1,0 +1,294 @@
+.page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.block,
+.blockDark {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.block {
+  background: var(--surface-secondary);
+}
+
+.blockDark {
+  background: rgba(248, 250, 252, 0.08);
+}
+
+.block::after,
+.blockDark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+.block::after {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--primary) 45%, transparent) 50%,
+    transparent 80%
+  );
+}
+
+.blockDark::after {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--primary) 60%, transparent) 50%,
+    transparent 80%
+  );
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+
+.brandPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 4rem;
+  background: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .brandPanel {
+    display: none;
+  }
+}
+
+.logo {
+  width: 140px;
+  height: 22px;
+}
+
+.heading {
+  width: 80%;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.subtext {
+  width: 65%;
+  height: 16px;
+}
+
+.sessionPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.sessionTime {
+  width: 120px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.sessionBar {
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+}
+
+.sessionLabel {
+  width: 160px;
+  height: 14px;
+}
+
+.dots {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dotActive {
+  width: 20px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+
+.formPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: var(--background);
+}
+
+.formPanel > * {
+  width: 100%;
+  max-width: 380px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.mobileLogo {
+  display: none;
+  width: 140px;
+  height: 22px;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .mobileLogo {
+    display: block;
+  }
+}
+
+.toggle {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-bottom: 2rem;
+  background: var(--surface-secondary);
+  border-radius: 999px;
+}
+
+.toggleButton {
+  flex: 1;
+  height: 38px;
+  border-radius: 999px;
+}
+
+.formTitle {
+  width: 60%;
+  height: 24px;
+  margin-bottom: 0.6rem;
+  border-radius: 8px;
+}
+
+.formSubtitle {
+  width: 80%;
+  height: 14px;
+  margin-bottom: 2rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.labelLine {
+  width: 70px;
+  height: 11px;
+}
+
+.inputLine {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+}
+
+.forgotLink {
+  align-self: flex-end;
+  width: 110px;
+  height: 12px;
+  margin-top: -0.3rem;
+}
+
+.primaryButton {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+}
+
+.divider {
+  height: 1px;
+  margin: 1.75rem 0;
+  background: var(--border);
+}
+
+.googleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  height: 46px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.googleIcon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.googleText {
+  width: 110px;
+  height: 12px;
+}
+
+.switchTextWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.switchText {
+  width: 200px;
+  height: 12px;
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .closeButton {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block::after,
+  .blockDark::after {
+    animation: none;
+    display: none;
+  }
+}

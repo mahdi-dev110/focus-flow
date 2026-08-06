@@ -1,0 +1,266 @@
+.navbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    height: 60px;
+    padding-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-left: 1rem;
+}
+
+.navlinks {
+    display: flex;
+    gap: 1rem;
+    padding-right: 30px;
+    align-items: center;
+}
+
+.navlinks {
+    color: var(--text-muted);
+    font-weight: bold;
+}
+
+.navlinks a {
+    text-decoration: none;
+}
+
+/* ---------- NEW: hamburger button (hidden on desktop) ---------- */
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    margin-right: 1rem;
+    background: transparent;
+    border: none;
+    z-index: 110;
+}
+
+.hamburgerLine {
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.hamburgerLine[data-open="true"]:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburgerLine[data-open="true"]:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburgerLine[data-open="true"]:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- NEW: overlay to close menus on outside tap ---------- */
+
+.overlay {
+    position: fixed;
+    inset: 60px 0 0 0;
+    z-index: 90;
+    background: rgba(15, 23, 42, 0.3);
+}
+
+.themeToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: auto;
+    padding: 0 8px;
+    height: 36px;
+    color: var(--text);
+    background: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: border-color 0.2s ease;
+}
+
+.themeToggle:hover {
+    border-color: var(--primary);
+}
+
+.sunIcon,
+.moonIcon {
+    width: 16px;
+    height: 16px;
+}
+
+/* NEW: explicit tap target for opening the color menu, separate from the
+   sun/moon icon so tapping the icon only ever flips dark/light */
+.colorMenuTrigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.getstarted {
+    color: var(--text);
+    background: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.themeToggle {
+    position: relative;
+}
+
+/* Color dropdown now driven by a state class instead of :hover,
+   so it works the same way on touch and pointer devices */
+.colorscontainer {
+    position: absolute;
+    top: 50px;
+    left: -80px;
+    height: 190px;
+    width: 190px;
+    border-radius: 10px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 111;
+}
+
+.colorscontainerOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.colorbuttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    padding: 10px;
+    width: 104%;
+}
+
+.colorbuttons div {
+    height: 35px;
+    width: 35px;
+    margin-top: 2px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.custominput {
+    padding: 5px;
+    padding-top: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.primary {
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 97%;
+    outline: none;
+    border: none;
+}
+
+.hover {
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 97%;
+}
+
+.hover input {
+    width: 120px;
+}
+
+.primary input {
+    width: 120px;
+}
+
+/* ---------- Mobile breakpoint ---------- */
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .navlinks {
+        position: fixed;
+        top: 60px;
+        right: 0;
+        left: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        padding: 1.5rem;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        transform: translateY(-12px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: all 0.2s ease;
+    }
+
+    .navlinksOpen {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .themeToggle {
+        align-self: flex-start;
+    }
+
+    /* On mobile the dropdown has no reliable space to the left,
+       so it anchors under the toggle instead of using a negative offset */
+    .colorscontainer {
+        left: 0;
+    }
+
+    .getstarted {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navlinks,
+    .colorscontainer,
+    .hamburgerLine {
+        transition: none;
+    }
+}

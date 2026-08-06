@@ -1,0 +1,406 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90vh;
+  overflow: hidden;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.5;
+}
+
+.bgGlow {
+  position: absolute;
+  top: 50%;
+  right: 8%;
+  z-index: -1;
+  width: 480px;
+  height: 480px;
+  background: var(--primary);
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+  transform: translateY(-50%);
+  animation: pulseGlow 8s ease-in-out infinite;
+}
+
+.hexagons {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hexagon {
+  position: absolute;
+  background: var(--primary);
+  opacity: 0.12;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  animation: floatHexagon 10s ease-in-out infinite;
+}
+
+.hexagonOne {
+  top: -70px;
+  left: 40%;
+  width: 220px;
+  height: 190px;
+  animation-duration: 11s;
+}
+
+.hexagonTwo {
+  bottom: 8%;
+  left: -80px;
+  width: 260px;
+  height: 220px;
+  animation-duration: 13s;
+  animation-delay: 1.5s;
+}
+
+.hexagonThree {
+  right: 4%;
+  bottom: -60px;
+  width: 200px;
+  height: 170px;
+  animation-duration: 9s;
+  animation-delay: 0.5s;
+}
+
+@keyframes floatHexagon {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* Slowly grows and shrinks the glow, like a soft heartbeat. */
+@keyframes pulseGlow {
+  0%,
+  100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-50%) scale(1.08);
+    opacity: 0.45;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroTitle,
+.heroSubtitle,
+.herolinks,
+.mockup {
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.heroTitle {
+  animation-delay: 0.05s;
+}
+
+.heroSubtitle {
+  animation-delay: 0.15s;
+}
+
+.herolinks {
+  animation-delay: 0.25s;
+}
+
+.mockup {
+  animation-delay: 0.35s;
+}
+
+.hero-content-left {
+  width: 50%;
+  padding-left: 2rem;
+}
+
+.heroTitle {
+  margin-bottom: 1rem;
+  font-family: var(--font-display, inherit);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.heroTitle span {
+  color: var(--primary);
+}
+
+.heroSubtitle {
+  width: 80%;
+  margin-bottom: 2rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.herolinks {
+  display: flex;
+  gap: 1rem;
+}
+
+.start-free-button {
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--primary);
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.start-free-button:hover {
+  background: var(--primary-hover);
+}
+
+.get-started-button {
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.get-started-button:hover {
+  background: var(--surface-secondary);
+}
+
+.hero-content-right {
+  display: flex;
+  justify-content: center;
+  width: 50%;
+}
+
+.mockup {
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -24px rgb(15 23 42 / 0.25);
+}
+
+.mockupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.mockupLabel {
+  margin-left: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.mockupBody {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 0.5rem;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.navItem {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+}
+
+.navItem[data-active="true"] {
+  color: var(--text);
+  background: var(--surface-secondary);
+  border-left-color: var(--primary);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.statValue {
+  font-family: var(--font-display, inherit);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.statLabel {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.chartPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.chartLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.areaChart {
+  width: 100%;
+  height: 64px;
+}
+
+.areaFill {
+  fill: var(--primary);
+  opacity: 0.12;
+}
+
+.areaLine {
+  stroke: var(--primary);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: drawLine 1.4s ease-out 0.7s forwards;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.areaDot {
+  fill: var(--background);
+  stroke: var(--border);
+  stroke-width: 1.25;
+  opacity: 0;
+  animation: fadeUp 0.5s ease 1.9s forwards;
+}
+
+.areaDotActive {
+  fill: var(--primary);
+  opacity: 0;
+  animation:
+    fadeUp 0.5s ease 2s forwards,
+    pulseDot 2.4s ease-in-out 2.5s infinite;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    r: 4;
+  }
+  50% {
+    r: 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgGlow,
+  .hexagon,
+  .heroTitle,
+  .heroSubtitle,
+  .herolinks,
+  .mockup,
+  .areaLine,
+  .areaDot,
+  .areaDotActive {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hexagons {
+    display: none;
+  }
+
+  .hero {
+    flex-direction: column;
+    height: auto;
+    padding: 3rem 1.5rem;
+  }
+
+  .hero-content-left,
+  .hero-content-right {
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .heroSubtitle {
+    width: 100%;
+  }
+
+  .hero-content-right {
+    margin-top: 2.5rem;
+  }
+}

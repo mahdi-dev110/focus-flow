@@ -1,0 +1,18 @@
+.mark {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 19.5;
+  stroke-linecap: round;
+  transition: stroke 0.2s ease;
+}
+
+.dot {
+  fill: var(--primary);
+  transition: fill 0.2s ease;
+}

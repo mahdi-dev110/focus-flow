@@ -1,0 +1,133 @@
+.wrapper {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem;
+  background: var(--text);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 42%,
+    color-mix(in srgb, var(--primary) 16%, transparent) 0%,
+    transparent 60%
+  );
+}
+
+.content {
+  position: relative;
+  max-width: 30rem;
+  text-align: center;
+}
+
+.illustration {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.svg {
+  width: 8.5rem;
+  height: 8.5rem;
+}
+
+.strokePrimary {
+  stroke: var(--primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.strokeMuted {
+  stroke: var(--background);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.bracketOuter {
+  transform-origin: 120px 120px;
+  animation: hunt 4.5s ease-in-out infinite;
+}
+
+.bracketInner {
+  transform-origin: 120px 120px;
+  animation: hunt 4.5s ease-in-out infinite reverse;
+}
+
+.dot {
+  fill: var(--primary);
+  animation: pulseDot 4.5s ease-in-out infinite;
+}
+
+@keyframes hunt {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.08) rotate(1.5deg); opacity: 0.75; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; r: 5; }
+  50% { opacity: 0.4; r: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bracketOuter,
+  .bracketInner,
+  .dot {
+    animation: none;
+  }
+}
+
+.code {
+  display: block;
+  font-size: clamp(3.25rem, 9vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+}
+
+.title {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--background);
+}
+
+.subtitle {
+  margin: 0.65rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--surface);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2.25rem;
+  padding: 0.75rem 1.85rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}

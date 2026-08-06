@@ -1,0 +1,136 @@
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.stepsWrap {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.line {
+  position: absolute;
+  top: 22px;
+  right: 16.6%;
+  left: 16.6%;
+  z-index: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 900px) {
+  .line {
+    display: none;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.badge {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--background);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+}
+
+.stepTitle {
+  margin: 0.4rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stepTagline {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stepDesc {
+  max-width: 260px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.stepVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 88px;
+  margin-top: 0.75rem;
+}
+
+/* ---------- step icons ---------- */
+
+.icon {
+  width: 72px;
+  height: 72px;
+  overflow: visible;
+}
+
+.iconAccentFill {
+  fill: var(--primary);
+}
+
+.iconOutlineFill {
+  fill: var(--border);
+}
+
+.iconRing {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.iconDot {
+  fill: var(--primary);
+}
+
+.iconOutlineDot {
+  fill: var(--background);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.iconPath {
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

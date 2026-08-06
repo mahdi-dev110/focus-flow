@@ -1,0 +1,168 @@
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.popularCard {
+  position: relative;
+  padding: 2.5rem 2rem;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -20px rgb(15 23 42 / 0.25);
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .popularCard {
+    transform: none;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--background);
+  background: var(--primary);
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.planName {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.priceRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.period {
+  padding-bottom: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.description {
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.featureList {
+  flex: 1;
+  padding: 0;
+  margin: 0 0 2rem;
+  list-style: none;
+}
+
+.featureItem {
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  border-top: 1px solid var(--border);
+}
+
+.featureItem:first-child {
+  border-top: none;
+}
+
+.primaryButton {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  background: var(--primary);
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.primaryButton:hover {
+  background: var(--primary-hover);
+}
+
+.secondaryButton {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.secondaryButton:hover {
+  background: var(--border);
+}
+
+/* ---------- NEW: phone-tier breakpoint ----------
+   .grid already collapses to one column at 900px; below 600px we
+   tighten padding and the popular-card scale so a single card
+   doesn't feel oversized on a phone screen. */
+@media (max-width: 600px) {
+  .section {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .popularCard {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .price {
+    font-size: 1.85rem;
+  }
+
+  .featureList {
+    margin-bottom: 1.5rem;
+  }
+}

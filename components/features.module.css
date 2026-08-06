@@ -1,0 +1,278 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cardTagline {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 180px;
+  padding: 1.25rem;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* ---------- Card 1: Task list ---------- */
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.taskRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.checkbox {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--background);
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+}
+
+.checkbox[data-checked="true"] {
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.checkbox svg {
+  width: 11px;
+  height: 11px;
+}
+
+.taskText {
+  flex: 1;
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.taskText[data-done="true"] {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.priorityTag {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.priorityTag[data-level="high"] {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ---------- Card 2: Focus timer ---------- */
+
+.timerVisual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.ringSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 6;
+}
+
+.ringProgress {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.timerReadout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.startBtn {
+  padding: 0.5rem 1.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--primary);
+  border: none;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.startBtn:hover {
+  background: var(--primary-hover);
+}
+
+.startBtn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Card 3: Progress chart ---------- */
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  height: 110px;
+  gap: 0.5rem;
+}
+
+.bar {
+  flex: 1;
+  background: var(--border);
+  border-radius: 4px 4px 0 0;
+  transition: background 0.2s ease;
+}
+
+.bar[data-current="true"] {
+  background: var(--primary);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------- NEW: phone-tier breakpoint ----------
+   .grid already collapses to one column at 900px; below 600px we
+   additionally tighten padding/gaps/sizes so a single card doesn't
+   feel oversized on a phone screen. */
+@media (max-width: 600px) {
+  .card {
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border-radius: 12px;
+  }
+
+  .cardTitle {
+    font-size: 1.1rem;
+  }
+
+  .visual {
+    min-height: 140px;
+    padding: 1rem;
+  }
+
+  .ring {
+    width: 96px;
+    height: 96px;
+  }
+
+  .timerReadout {
+    font-size: 1.15rem;
+  }
+
+  .bars {
+    height: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .startBtn,
+  .bar {
+    transition: none;
+  }
+}
