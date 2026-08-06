@@ -1,5 +1,8 @@
 # Focus-flow
 
+<img width="1351" height="676" alt="image" src="https://github.com/user-attachments/assets/8593f70e-5b2a-4b7a-be98-6c249300fdf8" />
+
+
 A clean, minimalist productivity landing page built with Next.js App Router — designed to showcase a focus-timer product with a polished marketing site, working auth UI, and full light/dark theming.
 
 ## Features
